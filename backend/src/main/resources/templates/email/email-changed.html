@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>L'adresse email de votre compte a été modifiée</title>
+</head>
+<body style="margin:0;padding:24px;background:#f5f5f7;font-family:Arial,Helvetica,sans-serif;color:#1d1d1f;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="560" cellpadding="0" cellspacing="0"
+                   style="max-width:560px;background:#ffffff;border-radius:8px;padding:32px;">
+                <tr>
+                    <td>
+                        <p style="font-size:16px;margin:0 0 16px;">
+                            Bonjour <span th:text="${firstName}">Jean</span>,
+                        </p>
+                        <p style="font-size:16px;margin:0 0 16px;">
+                            L'adresse email de votre compte AI Platform vient d'être remplacée par
+                            <strong th:text="${maskedNewEmail}">j***@exemple.com</strong>.
+                            Cette adresse-ci ne permet plus de vous connecter, et toutes les sessions ouvertes
+                            ont été fermées.
+                        </p>
+                        <p style="font-size:16px;margin:0 0 24px;">
+                            Si vous êtes à l'origine de ce changement, vous n'avez rien à faire.
+                        </p>
+                        <p style="font-size:14px;color:#6e6e73;margin:0;">
+                            Sinon, votre compte est peut-être compromis : contactez au plus vite l'administrateur de la plateforme.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

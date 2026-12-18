@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vous n'êtes plus administrateur de la plateforme</title>
+</head>
+<body style="margin:0;padding:24px;background:#f5f5f7;font-family:Arial,Helvetica,sans-serif;color:#1d1d1f;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="560" cellpadding="0" cellspacing="0"
+                   style="max-width:560px;background:#ffffff;border-radius:8px;padding:32px;">
+                <tr>
+                    <td>
+                        <p style="font-size:16px;margin:0 0 16px;">
+                            Bonjour <span th:text="${firstName}">Jean</span>,
+                        </p>
+                        <p style="font-size:16px;margin:0 0 16px;">
+                            Un administrateur vient de vous retirer le rôle d'administrateur de la plateforme.
+                        </p>
+                        <p style="font-size:16px;margin:0 0 16px;">
+                            Votre session a été fermée ; votre compte reste utilisable normalement.
+                        </p>
+                        <p style="margin:8px 0 24px;">
+                            <a th:href="${frontendUrl}" href="#"
+                               style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:6px;font-size:16px;">Se connecter</a>
+                        </p>
+                        <p style="font-size:14px;color:#6e6e73;margin:0;">
+                            Si vous ne vous attendiez pas à ce changement, contactez l'équipe qui gère la plateforme.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

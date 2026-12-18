@@ -1,0 +1,9 @@
+Bonjour [(${firstName})],
+
+Vous avez demandé à utiliser [(${newEmail})] comme adresse email de votre compte AI Platform. Pour confirmer ce changement, ouvrez ce lien :
+
+[(${frontendUrl})]/confirm-email-change?token=[(${token})]
+
+Ce lien est valable 24 heures. Votre adresse actuelle reste active tant que vous ne l'avez pas utilisé. Une fois le changement confirmé, vous devrez vous reconnecter avec cette nouvelle adresse.
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet email.

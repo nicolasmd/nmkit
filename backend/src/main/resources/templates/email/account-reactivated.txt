@@ -1,0 +1,6 @@
+Bonjour [(${firstName})],
+
+La suspension de votre compte vient d'être levée par un administrateur de la plateforme.
+Vous pouvez de nouveau vous connecter.
+
+Se connecter : [(${frontendUrl})]

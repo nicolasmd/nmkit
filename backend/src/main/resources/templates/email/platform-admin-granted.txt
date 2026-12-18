@@ -1,0 +1,8 @@
+Bonjour [(${firstName})],
+
+Un administrateur vient de vous attribuer le rôle d'administrateur de la plateforme.
+Reconnectez-vous pour accéder à l'administration.
+
+Se connecter : [(${frontendUrl})]
+
+Si vous ne vous attendiez pas à ce changement, contactez l'équipe qui gère la plateforme.

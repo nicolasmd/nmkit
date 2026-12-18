@@ -1,0 +1,9 @@
+Bonjour [(${firstName})],
+
+Merci pour votre inscription. Pour confirmer votre adresse email, ouvrez ce lien :
+
+[(${frontendUrl})]/verify-email?token=[(${token})]
+
+Ce lien est valable 24 heures.
+
+Si vous n'êtes pas à l'origine de cette inscription, ignorez simplement cet email.

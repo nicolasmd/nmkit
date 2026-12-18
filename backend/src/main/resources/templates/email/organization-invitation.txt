@@ -1,0 +1,13 @@
+Bonjour,
+
+[(${inviterName})] vous invite à rejoindre l'organisation « [(${organizationName})] » sur AI Platform[# th:if="${role == 'ADMIN'}"] en tant qu'administrateur[/][# th:unless="${role == 'ADMIN'}"] en tant que membre[/].
+
+Pour accepter l'invitation, ouvrez ce lien :
+
+[(${frontendUrl})]/invitations/accept?token=[(${token})]
+
+Vous devrez vous connecter, ou créer un compte, avec l'adresse email à laquelle vous avez reçu ce message.
+
+Ce lien est valable 7 jours.
+
+Si vous ne vous attendiez pas à cette invitation, ignorez simplement cet email.

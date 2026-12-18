@@ -1,0 +1,8 @@
+Bonjour [(${firstName})],
+
+Un administrateur vient de vous retirer le rôle d'administrateur de la plateforme.
+Votre session a été fermée ; votre compte reste utilisable normalement.
+
+Se connecter : [(${frontendUrl})]
+
+Si vous ne vous attendiez pas à ce changement, contactez l'équipe qui gère la plateforme.

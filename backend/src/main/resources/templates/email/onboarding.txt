@@ -1,0 +1,5 @@
+[(${onboardingText})]
+
+--
+Vous recevez cet email car vous avez créé un compte.
+Ne plus recevoir ces emails : [(${unsubscribeUrl})]

@@ -1,0 +1,95 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ai_platform}
+      POSTGRES_USER: ${POSTGRES_USER:-ai_platform}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      # Use 5433 on the host to avoid conflicts with an existing local PostgreSQL.
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - platform
+
+  # Local SMTP server that catches every email (nothing leaves the machine).
+  # Web UI: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.33.1
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - platform
+
+  backend-dev:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./backend:/workspace
+      - maven_cache:/home/dev/.m2
+    environment:
+      # The backend connects to PostgreSQL by service name, not localhost.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-ai_platform}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-ai_platform}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      # Emails go to the mailpit service
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      # First platform administrator: an existing account promoted at startup (empty = disabled).
+      PLATFORM_ADMIN_EMAIL: ${PLATFORM_ADMIN_EMAIL:-}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    networks:
+      - platform
+    profiles: ["dev"]
+
+  frontend-dev:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./frontend:/workspace
+    environment:
+      # Vite proxies /api to the backend; also used by `npm run api:generate`.
+      API_PROXY_TARGET: http://backend-dev:8080
+      API_DOCS_URL: http://backend-dev:8080/v3/api-docs
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    networks:
+      - platform
+    profiles: ["dev"]
+
+volumes:
+  postgres_data:
+  maven_cache:
+
+networks:
+  platform:
+    name: ai-platform-network

@@ -1,0 +1,6 @@
+Bonjour [(${firstName})],
+
+Votre compte vient d'être suspendu par un administrateur de la plateforme.
+Vous ne pouvez plus vous connecter et vos sessions ouvertes ont été fermées.
+
+Si vous pensez qu'il s'agit d'une erreur, contactez l'équipe qui gère la plateforme.

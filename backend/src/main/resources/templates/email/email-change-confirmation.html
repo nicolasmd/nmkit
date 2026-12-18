@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirmez votre nouvelle adresse email</title>
+</head>
+<body style="margin:0;padding:24px;background:#f5f5f7;font-family:Arial,Helvetica,sans-serif;color:#1d1d1f;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="560" cellpadding="0" cellspacing="0"
+                   style="max-width:560px;background:#ffffff;border-radius:8px;padding:32px;">
+                <tr>
+                    <td>
+                        <p style="font-size:16px;margin:0 0 16px;">
+                            Bonjour <span th:text="${firstName}">Jean</span>,
+                        </p>
+                        <p style="font-size:16px;margin:0 0 24px;">
+                            Vous avez demandé à utiliser <strong th:text="${newEmail}">jean@exemple.com</strong>
+                            comme adresse email de votre compte AI Platform.
+                        </p>
+                        <p style="margin:0 0 24px;">
+                            <a th:href="${frontendUrl + '/confirm-email-change?token=' + token}"
+                               href="#"
+                               style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:16px;">
+                                Confirmer ma nouvelle adresse
+                            </a>
+                        </p>
+                        <p style="font-size:14px;color:#6e6e73;margin:0 0 8px;">
+                            Ce lien est valable 24 heures. Votre adresse actuelle reste active tant que vous
+                            ne l'avez pas utilisé. Une fois le changement confirmé, vous devrez vous reconnecter
+                            avec cette nouvelle adresse.
+                        </p>
+                        <p style="font-size:14px;color:#6e6e73;margin:0;">
+                            Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet email.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
